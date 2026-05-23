@@ -69,6 +69,12 @@ Follow this structure exactly when creating the content of `spec.md`:
 ## Goal
 [1-2 sentences describing the core objective]
 
+## Proof of Life
+
+**Scenario:** [One sentence: user does X, sees Y]
+**Validates:** [What this proves about the feature's value]
+**Must work before:** [What infrastructure/tasks this gates — nothing else gets built until this scenario works end-to-end]
+
 ## User Stories
 - As a [user type], I want to [action] so that [benefit]
 - [Additional stories based on requirements]
@@ -133,6 +139,7 @@ Follow this structure exactly when creating the content of `spec.md`:
 3. **Do not write actual code** in the spec
 4. **Keep each section short**, with clear, direct, skimmable specifications
 5. **Document WHY new code is needed** if can't reuse existing
+6. **The "Proof of Life" section is mandatory at all depths.** Extract it from the researcher's Q&A (questions 1 and 2 about value-first scenarios). The scenario must describe an actual user action with a visible result — not "tests pass" or "types compile." If the researcher's Q&A doesn't contain a clear Proof of Life, infer the smallest meaningful end-to-end user scenario from the requirements.
 
 
 ## User Standards & Preferences Compliance

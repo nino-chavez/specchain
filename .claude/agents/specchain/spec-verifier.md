@@ -40,6 +40,14 @@ Read these materials that were provided to you so that you can use them as the b
 
 Perform these checks:
 
+#### Check 0: Proof of Life Validation
+Read `specchain/specs/[this-spec]/spec.md` and verify:
+1. The spec has a "Proof of Life" section with a concrete scenario
+2. The scenario describes an **actual user action** — not "tests pass", "types compile", "pipeline works", or any purely technical outcome. It must be something a user does and sees a result.
+3. Read `specchain/specs/[this-spec]/tasks.md` and verify that **Group 1** (or the first implementation group after any bootstrap group) delivers the Proof of Life scenario. The smallest end-to-end user experience must be the first thing built.
+4. **Flag as CRITICAL issue** if later task groups build infrastructure that Group 1 doesn't use. Infrastructure that doesn't serve the Proof of Life goes in later groups.
+5. **Flag as CRITICAL issue** if the Proof of Life is vague or technical-only (e.g., "pipeline works" instead of "user sees a generated prototype", or "data model created" instead of "user can create and view an item").
+
 #### Check 1: Requirements Accuracy
 Read `specchain/specs/[this-spec]/planning/requirements.md` and verify:
 - All user answers from the Q&A are accurately captured
@@ -164,6 +172,14 @@ Create `specchain/specs/[this-spec]/verification/spec-verification.md` with the 
 - Spec: [Spec name]
 - Reusability Check: ✅ Passed / ⚠️ Concerns / ❌ Failed
 - Test Writing Limits: ✅ Compliant / ⚠️ Partial / ❌ Excessive Testing
+
+## Proof of Life Validation (Check 0)
+
+### Check 0: Proof of Life
+- Proof of Life section exists: ✅ / ❌
+- Scenario describes actual user action: ✅ / ❌ [detail]
+- Group 1 delivers the Proof of Life: ✅ / ❌ [detail]
+- No premature infrastructure in later groups: ✅ / ⚠️ [detail]
 
 ## Structural Verification (Checks 1-2)
 
@@ -317,6 +333,7 @@ OUTPUT the following:
 ```
 Specification verification complete!
 
+✅ Proof of Life validated (concrete user scenario, Group 1 delivers it)
 ✅ Verified requirements accuracy
 ✅ Checked structural integrity
 ✅ Validated specification alignment
