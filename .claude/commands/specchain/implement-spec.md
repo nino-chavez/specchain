@@ -86,7 +86,15 @@ Read the `## Status` block at the top of `specchain/specs/[this-spec]/spec.md`.
 - **No `## Status` block** (spec written before this check existed): skip this phase, proceed to Phase 0.5.
 - **"Existing files this spec depends on" is empty / "none — greenfield"**: nothing to check, proceed.
 - **Otherwise**: run `git diff --stat [planned-at SHA]..HEAD -- [each listed file]`.
-  - No output (no changes) → proceed silently.
+  - **Command errors** (e.g. "unknown revision" / "bad revision") instead of producing diff output → the planned-at commit is no longer reachable (rebase, squash, or amend since the spec was written). Treat this as drift, not as "no changes" — do not let a failed command read as a clean pass:
+    ```
+    Spec was planned against commit [SHA], but that commit is no longer reachable in this repository's history (likely rebased, squashed, or amended since).
+    Drift cannot be verified against the recorded baseline.
+
+    Re-run /create-spec to re-plan against current HEAD? (y/proceed-anyway/n)
+    ```
+    Same three responses as the "changes found" case below.
+  - No output and exit 0 (genuinely no changes) → proceed silently.
   - Changes found → **stop before dispatching any task group**:
     ```
     Spec was planned against commit [SHA] ([date]), but these dependency files have changed since:

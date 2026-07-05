@@ -61,7 +61,9 @@ DO NOT write actual code in the spec.md document. Just describe the requirements
 
 Keep it short and include only essential information for each section.
 
-**Before writing, run `git rev-parse --short HEAD`** (read-only; this repo is expected to be a git repository) and record it plus today's date in the Status block. This is the commit the spec was written against — `/implement-spec` diffs the "Existing files this spec depends on" list against it before dispatching implementers, so a spec that assumed stale code gets caught instead of handed to an executor silently. List only files whose *current content* this spec read and relied on (existing components/services named in "Reusable Components," or `file:line` evidence if this spec was seeded by `/audit-spec`) — files being created fresh have nothing to drift from and don't belong in the list.
+**Before writing, run `git rev-parse --short HEAD`** (read-only; this repo is expected to be a git repository) and record it plus today's date in the Status block. This is the commit the spec was written against — `/implement-spec` diffs the "Existing files this spec depends on" list against it before dispatching implementers, so a spec that assumed stale code gets caught instead of handed to an executor silently. List only files whose *current content* this spec read and relied on (existing components/services named in "Reusable Components," or the files behind `file:line` evidence if this spec was seeded by `/audit-spec`) — files being created fresh have nothing to drift from and don't belong in the list.
+
+**Bare paths only, never `path:line`.** The drift check runs each entry as a literal `git diff --stat` pathspec — `src/upload.ts:44` matches nothing (silently, with no error), so a spec seeded from `/audit-spec` evidence would fail open on the exact case this check exists for. If your source was a `file:line` evidence reference, strip everything from the colon onward before it goes in this list.
 
 Follow this structure exactly when creating the content of `spec.md`:
 
@@ -70,7 +72,7 @@ Follow this structure exactly when creating the content of `spec.md`:
 
 ## Status
 - **Planned at**: commit `[short SHA]`, [YYYY-MM-DD]
-- **Existing files this spec depends on**: [every file listed under "Reusable Components > Existing Code to Leverage" below, plus any file whose current content this spec's requirements assumed — e.g. an evidence `file:line` from an /audit-spec finding. Empty list ("none — greenfield") is valid when nothing pre-existing is being read or extended.]
+- **Existing files this spec depends on**: [bare file paths only, one per line — every file listed under "Reusable Components > Existing Code to Leverage" below, plus any file whose current content this spec's requirements assumed. If your source is an /audit-spec evidence reference like `src/upload.ts:44`, list `src/upload.ts` — strip the `:line` suffix; this list is fed directly into `git diff --stat -- <path>`, not read as prose. Empty list ("none — greenfield") is valid when nothing pre-existing is being read or extended.]
 
 ## Goal
 [1-2 sentences describing the core objective]
