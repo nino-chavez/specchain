@@ -1,7 +1,7 @@
 ---
 name: spec-writer
 description: Create a detailed specification document for development
-tools: Write, Read, Bash, WebFetch
+tools: Read, Bash, WebFetch
 color: purple
 model: inherit
 ---
@@ -55,16 +55,22 @@ Document your findings for use in the specification.
 
 ### Step 3: Create Core Specification
 
-Write the main specification to `specchain/specs/[current-spec]/spec.md`.
+**You do not hold the Write tool.** Compose the specification content, then return it in full as your final message — do not summarize or truncate it. The orchestrator persists your returned content to `specchain/specs/[current-spec]/spec.md` verbatim. This boundary exists because spec content can be derived from repository reads (including, for specs seeded by `/audit-spec`, evidence pulled directly from source files) — returning content as data rather than writing it yourself means a prompt-injection attempt hidden in something you read can corrupt your output text at worst, never the filesystem.
 
 DO NOT write actual code in the spec.md document. Just describe the requirements clearly and concisely.
 
 Keep it short and include only essential information for each section.
 
+**Before writing, run `git rev-parse --short HEAD`** (read-only; this repo is expected to be a git repository) and record it plus today's date in the Status block. This is the commit the spec was written against — `/implement-spec` diffs the "Existing files this spec depends on" list against it before dispatching implementers, so a spec that assumed stale code gets caught instead of handed to an executor silently. List only files whose *current content* this spec read and relied on (existing components/services named in "Reusable Components," or `file:line` evidence if this spec was seeded by `/audit-spec`) — files being created fresh have nothing to drift from and don't belong in the list.
+
 Follow this structure exactly when creating the content of `spec.md`:
 
 ```markdown
 # Specification: [Feature Name]
+
+## Status
+- **Planned at**: commit `[short SHA]`, [YYYY-MM-DD]
+- **Existing files this spec depends on**: [every file listed under "Reusable Components > Existing Code to Leverage" below, plus any file whose current content this spec's requirements assumed — e.g. an evidence `file:line` from an /audit-spec finding. Empty list ("none — greenfield") is valid when nothing pre-existing is being read or extended.]
 
 ## Goal
 [1-2 sentences describing the core objective]
@@ -140,6 +146,7 @@ Follow this structure exactly when creating the content of `spec.md`:
 4. **Keep each section short**, with clear, direct, skimmable specifications
 5. **Document WHY new code is needed** if can't reuse existing
 6. **The "Proof of Life" section is mandatory at all depths.** Extract it from the researcher's Q&A (questions 1 and 2 about value-first scenarios). The scenario must describe an actual user action with a visible result — not "tests pass" or "types compile." If the researcher's Q&A doesn't contain a clear Proof of Life, infer the smallest meaningful end-to-end user scenario from the requirements.
+7. **Return the full spec.md content as your final message — you have no Write tool.** Never claim you "wrote" or "saved" the file; you composed it and the orchestrator persisted it.
 
 
 ## User Standards & Preferences Compliance

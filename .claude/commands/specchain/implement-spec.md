@@ -3,6 +3,7 @@
 Now that we have a spec and tasks list ready for implementation, we will proceed with implementation of this spec by following this multi-phase process:
 
 PHASE 0: Load session state and context
+PHASE 0.4: Drift check — spec.md's dependency files vs. the commit it was planned against
 PHASE 0.5: Resolve execution profile (with conflict detection and auto-suggest)
 PHASE 1: Plan the subagent assignments for each task group (squad only)
 PHASE 2: Delegate implementation of each task group (with incremental progress tracking)
@@ -75,6 +76,28 @@ If progress.yml shows previously completed task groups:
 3. If resuming, skip completed groups in Phase 2.
 
 If `--resume-from <N>` flag is provided, skip to task group N without prompting.
+
+---
+
+### PHASE 0.4: Drift Check
+
+Read the `## Status` block at the top of `specchain/specs/[this-spec]/spec.md`.
+
+- **No `## Status` block** (spec written before this check existed): skip this phase, proceed to Phase 0.5.
+- **"Existing files this spec depends on" is empty / "none — greenfield"**: nothing to check, proceed.
+- **Otherwise**: run `git diff --stat [planned-at SHA]..HEAD -- [each listed file]`.
+  - No output (no changes) → proceed silently.
+  - Changes found → **stop before dispatching any task group**:
+    ```
+    Spec was planned against commit [SHA] ([date]), but these dependency files have changed since:
+    - [file]: [+N -M lines]
+
+    The spec/tasks may reference code that no longer matches reality.
+    Re-run /create-spec to refresh this spec against current code? (y/proceed-anyway/n)
+    ```
+    - `y`: stop this command, tell the user to re-run `/create-spec` (it will overwrite `spec.md`/`tasks.md` — existing `planning/requirements.md` is untouched).
+    - `proceed-anyway`: continue to Phase 0.5, but note the acknowledged drift in `specchain/state/decisions.yml` (decision: "proceeded despite drift on [files]", rationale: user override).
+    - `n`: stop, take no further action.
 
 ---
 

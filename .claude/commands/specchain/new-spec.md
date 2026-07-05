@@ -62,10 +62,12 @@ Provide the spec-researcher with:
 The spec-researcher will give you several separate responses that you MUST show to the user. These include:
 1. Numbered clarifying questions along with a request for visual assets (show these to user, wait for user's response)
 2. Follow-up questions if needed (based on user's answers and provided visuals)
+3. Once all questions are answered: the full requirements content plus a completion summary (spec-researcher's Step 7)
 
 **IMPORTANT**:
-- Display these questions to the user and wait for their response
+- Display the questions to the user and wait for their response
 - The spec-researcher may ask you to relay follow-up questions that you must present to user
+- **spec-researcher does not hold the Write tool.** When it returns the final requirements content (response 3 above), YOU write it verbatim to `[spec-path]/planning/requirements.md` before proceeding to Phase 3. Do not paraphrase or reformat it — write exactly what was returned.
 
 ### PHASE 3: Inform the user
 

@@ -51,9 +51,9 @@ Provide the spec-writer with:
 - The requirements from `planning/requirements.md`
 - Any visual assets in `planning/visuals/`
 
-The spec-writer will create `spec.md` inside the spec folder.
+**spec-writer does not hold the Write tool** — it returns the full `spec.md` content as its final message. YOU write it verbatim to `[spec-path]/spec.md`. Do not paraphrase, reformat, or truncate what it returned.
 
-Wait until the spec-writer has created `spec.md` before proceeding with PHASE 2 (delegating to task-list-creator).
+Wait until you have written `spec.md` before proceeding with PHASE 2 (delegating to task-list-creator).
 
 ### PHASE 2: Delegate to Tasks List Creator
 
