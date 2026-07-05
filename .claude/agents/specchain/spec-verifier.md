@@ -1,7 +1,7 @@
 ---
 name: spec-verifier
 description: Verify spec and tasks with depth-aware checks (standard=full verification, thorough=deep reusability audit), never invoked for lean depth
-tools: Write, Read, Bash, WebFetch
+tools: Read, Bash, WebFetch
 color: pink
 model: sonnet
 ---
@@ -161,7 +161,7 @@ This step is SKIPPED for `standard` depth.
 
 ---
 
-Create `specchain/specs/[this-spec]/verification/spec-verification.md` with the following structure:
+**You do not hold the Write tool.** Compose `specchain/specs/[this-spec]/verification/spec-verification.md`'s content below and return it in full as your final message — the orchestrator persists it. Never claim you "saved" or "wrote" this report.
 
 ```markdown
 # Specification Verification Report

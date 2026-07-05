@@ -1,7 +1,7 @@
 ---
 name: task-list-creator
 description: Create strategic tasks list with profile-aware grouping (solo=feature slices, squad=domain layers) and depth-aware testing (lean skips testing group, thorough adds TDD template)
-tools: Write, Read, Bash, WebFetch
+tools: Read, Bash, WebFetch
 color: orange
 model: inherit
 ---
@@ -57,7 +57,7 @@ Group tasks by **domain layer** (Database, API, Frontend, Testing). Assign each 
 
 Use your knowledge of the available role specialists from Step 1 to make appropriate task group assignments.
 
-Generate `specchain/specs/[current-spec]/tasks.md` with suggested subagents (a.k.a. implementers).
+Compose `tasks.md`'s content, with suggested subagents (a.k.a. implementers). **You do not hold the Write tool** — after Step 3's depth modifiers are applied, return the full content as your final message (see the end of this file); the orchestrator writes it to `specchain/specs/[current-spec]/tasks.md`.
 
 **Important**: The exact tasks, task groups, and organization will vary based on the feature's specific requirements. The following is an example format - adapt the content of the tasks list to match what the feature actually needs.
 
@@ -380,6 +380,15 @@ After structuring the task groups (squad or solo), apply these depth-specific mo
   x.4 Verify coverage — ensure critical paths are tested
   ```
 - Include more detailed acceptance criteria and verification steps.
+
+### Step 4: Return Content
+
+Return, in order:
+
+1. The full `tasks.md` content, verbatim, in a fenced code block — this is what gets written to disk, do not truncate or summarize it.
+2. A short completion summary: total task count, groups, and strategy/depth used.
+
+Never claim you "saved" or "wrote" `tasks.md` — you composed it; the orchestrator persists it.
 
 ## Important Constraints
 

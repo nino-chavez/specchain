@@ -3,6 +3,7 @@
 Now that we have a spec and tasks list ready for implementation, we will proceed with implementation of this spec by following this multi-phase process:
 
 PHASE 0: Load session state and context
+PHASE 0.4: Drift check — spec.md's dependency files vs. the commit it was planned against
 PHASE 0.5: Resolve execution profile (with conflict detection and auto-suggest)
 PHASE 1: Plan the subagent assignments for each task group (squad only)
 PHASE 2: Delegate implementation of each task group (with incremental progress tracking)
@@ -75,6 +76,36 @@ If progress.yml shows previously completed task groups:
 3. If resuming, skip completed groups in Phase 2.
 
 If `--resume-from <N>` flag is provided, skip to task group N without prompting.
+
+---
+
+### PHASE 0.4: Drift Check
+
+Read the `## Status` block at the top of `specchain/specs/[this-spec]/spec.md`.
+
+- **No `## Status` block** (spec written before this check existed): skip this phase, proceed to Phase 0.5.
+- **"Existing files this spec depends on" is empty / "none — greenfield"**: nothing to check, proceed.
+- **Otherwise**: run `git diff --stat [planned-at SHA]..HEAD -- [each listed file]`.
+  - **Command errors** (e.g. "unknown revision" / "bad revision") instead of producing diff output → the planned-at commit is no longer reachable (rebase, squash, or amend since the spec was written). Treat this as drift, not as "no changes" — do not let a failed command read as a clean pass:
+    ```
+    Spec was planned against commit [SHA], but that commit is no longer reachable in this repository's history (likely rebased, squashed, or amended since).
+    Drift cannot be verified against the recorded baseline.
+
+    Re-run /create-spec --refresh to re-plan against current HEAD? (y/proceed-anyway/n)
+    ```
+    Same three responses as the "changes found" case below.
+  - No output and exit 0 (genuinely no changes) → proceed silently.
+  - Changes found → **stop before dispatching any task group**:
+    ```
+    Spec was planned against commit [SHA] ([date]), but these dependency files have changed since:
+    - [file]: [+N -M lines]
+
+    The spec/tasks may reference code that no longer matches reality.
+    Re-run /create-spec --refresh to refresh this spec against current code? (y/proceed-anyway/n)
+    ```
+    - `y`: stop this command, tell the user to re-run `/create-spec --refresh` (it backs up the existing `spec.md`/`tasks.md` to `.stale` copies before regenerating — existing `planning/requirements.md` is untouched).
+    - `proceed-anyway`: continue to Phase 0.5, but note the acknowledged drift in `specchain/state/decisions.yml` (decision: "proceeded despite drift on [files]", rationale: user override).
+    - `n`: stop, take no further action.
 
 ---
 

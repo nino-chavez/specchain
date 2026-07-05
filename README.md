@@ -5,7 +5,8 @@ A spec-driven development workflow for AI-assisted coding. Define features as sp
 ## Features
 
 - **Unified `/spec` command** — chains initialization, spec creation, and implementation with confirmation gates
-- **Execution profiles** — solo/squad strategy x lean/standard/thorough depth (6 combos)
+- **`/audit-spec`** — audits an existing codebase across 9 categories, ranks findings by leverage, and seeds pre-filled specs for whatever you pick (skips the interactive Q&A — the audit already answered it)
+- **Execution profiles** — solo/squad strategy x lean/standard/thorough depth (6 combos), reused by `/audit-spec` to control audit fan-out and breadth
 - **Structured state directory** — 6 YAML files replace monolithic STATE.md
 - **Crash recovery** — `progress.yml` tracks per-group completion; resume with `--resume-from`
 - **Remediation loop** — verifier issues route back to implementers (Phase 3.5, capped at 1 cycle)
@@ -92,7 +93,8 @@ your-project/
 │   │   ├── patterns.yml           # Reusable patterns discovered
 │   │   └── profiles.yml           # Execution profile history
 │   ├── docs/
-│   │   └── execution-profiles.md
+│   │   ├── execution-profiles.md
+│   │   └── audit-playbook.md          # /audit-spec's 9-category playbook + finding format
 │   ├── governance/
 │   │   ├── principles.md          # Core governance principles
 │   │   ├── claude-md.tmpl         # CLAUDE.md template (envsubst)
@@ -130,13 +132,15 @@ your-project/
 │   │   ├── new-spec.md
 │   │   ├── create-spec.md
 │   │   ├── implement-spec.md
+│   │   ├── audit-spec.md              # Audit existing code, seed pre-filled specs
 │   │   └── plan-product.md
 │   └── agents/specchain/
-│       ├── spec-initializer.md
-│       ├── spec-researcher.md
-│       ├── spec-writer.md
-│       ├── tasks-list-creator.md
-│       ├── spec-verifier.md
+│       ├── spec-initializer.md        # No Write — composes, orchestrator persists
+│       ├── spec-researcher.md         # No Write — composes, orchestrator persists
+│       ├── spec-writer.md             # No Write — composes, orchestrator persists
+│       ├── spec-auditor.md            # No Write — read-only, findings only
+│       ├── tasks-list-creator.md      # No Write — composes, orchestrator persists
+│       ├── spec-verifier.md           # No Write — composes, orchestrator persists
 │       ├── implementation-verifier.md
 │       ├── database-engineer.md
 │       ├── api-engineer.md
@@ -144,7 +148,7 @@ your-project/
 │       ├── testing-engineer.md
 │       ├── backend-verifier.md
 │       ├── frontend-verifier.md
-│       └── product-planner.md
+│       └── product-planner.md         # No Write — composes, orchestrator persists
 │
 ├── examples/
 │   └── user-profile/                  # Quickstart worked example
@@ -163,9 +167,38 @@ your-project/
 | `/new-spec` | Initialize a new spec with requirements gathering |
 | `/create-spec` | Generate spec.md and tasks.md from requirements |
 | `/implement-spec` | Implement a specification with progress tracking |
+| `/audit-spec` | Audit existing code across 9 categories, rank by leverage, seed pre-filled specs from what you pick |
 | `/plan-product` | Product planning and roadmap |
 
 All commands validate preconditions before running (e.g., config exists, spec folder present, roles defined).
+
+### `/audit-spec`
+
+For when you don't already know what the next spec should be. Audits the codebase read-only (never touches source, never installs, never mutates the working tree until you pick findings), across 9 categories — correctness, security, performance, test coverage, tech debt & architecture, dependencies & migrations, DX, docs, and direction (grounded feature suggestions). See [`specchain/docs/audit-playbook.md`](specchain/docs/audit-playbook.md) for the full per-category playbook and finding format.
+
+```
+> /audit-spec
+
+Phase 1-3: Recon, audit (4 spec-auditor subagents, squad+standard default), vet.
+
+| # | Finding                                          | Category  | Impact | Effort | Risk | Evidence           |
+|---|---------------------------------------------------|-----------|--------|--------|------|--------------------|
+| 1 | Avatar upload has no file-size limit               | security  | HIGH   | S      | LOW  | upload.ts:44       |
+| 2 | Profile query issues N+1 on the follower list       | perf      | MED    | S      | LOW  | profile/api.ts:88  |
+
+Direction (2): a public profile API the internal admin tool already hand-rolls around ...
+
+Which findings should become specs? (default: all)
+> 1, 2
+
+Seeded:
+- specchain/specs/2026-03-15-avatar-upload-size-limit/ — requirements.md pre-filled, ready for /create-spec
+- specchain/specs/2026-03-15-profile-n-plus-one/ — requirements.md pre-filled, ready for /create-spec
+
+Recorded: specchain/state/last-audit.md
+```
+
+Flags mirror the execution-profile axes: `--solo`/`--squad` controls whether you sweep categories directly or `spec-auditor` subagents fan out in parallel; `--lean`/`--standard`/`--thorough` controls category count and breadth. `/audit-spec branch` scopes to what the current branch changed, tagging findings `introduced` vs. `pre-existing`. A focus argument (`/audit-spec security`) audits one category only.
 
 ## Execution Profiles
 

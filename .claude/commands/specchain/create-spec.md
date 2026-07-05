@@ -17,7 +17,7 @@ Follow each of these phases and their individual workflows IN SEQUENCE:
 Before starting, verify these prerequisites exist:
 1. At least one spec folder exists in `specchain/specs/` — if not, display: "No specs found. Run `/new-spec` first to initialize a spec." and STOP.
 2. The most recent spec folder has `planning/requirements.md` — if not, display: "Requirements not gathered for [spec-name]. Run `/new-spec` to complete requirements research." and STOP.
-3. The most recent spec folder does NOT already have `spec.md` — if it does, display: "Spec already created for [spec-name]. Run `/implement-spec` to implement it, or `/new-spec` to start a new feature." and STOP.
+3. The most recent spec folder does NOT already have `spec.md`, **unless `--refresh` was passed** — if it has one and `--refresh` is absent, display: "Spec already created for [spec-name]. Run `/implement-spec` to implement it, `/create-spec --refresh` to re-plan it against current code, or `/new-spec` to start a new feature." and STOP.
 
 If any precondition fails, do not proceed with any phase.
 
@@ -30,6 +30,9 @@ This command supports the following optional flags that **override** the persist
 
 **Depth override:**
 - `--lean` | `--standard` | `--thorough`
+
+**Refresh (bypasses precondition #3):**
+- `--refresh` — re-plan a spec that already has `spec.md`/`tasks.md`, against current code. This is the recovery path Phase 0.4's drift check points users to. Back up the existing `spec.md` and `tasks.md` to `planning/spec.md.stale` / `planning/tasks.md.stale` (overwrite any prior `.stale` backup) before regenerating — so a refresh is inspectable and reversible, never a silent overwrite. Requirements are untouched; only spec.md/tasks.md regenerate.
 
 ## Process:
 
@@ -51,9 +54,11 @@ Provide the spec-writer with:
 - The requirements from `planning/requirements.md`
 - Any visual assets in `planning/visuals/`
 
-The spec-writer will create `spec.md` inside the spec folder.
+**If `--refresh` was passed and `spec.md` already exists**: copy it to `[spec-path]/planning/spec.md.stale` (overwrite any prior `.stale` copy) before dispatching spec-writer, so the previous version stays inspectable.
 
-Wait until the spec-writer has created `spec.md` before proceeding with PHASE 2 (delegating to task-list-creator).
+**spec-writer does not hold the Write tool** — it returns the full `spec.md` content as its final message. YOU write it verbatim to `[spec-path]/spec.md`. Do not paraphrase, reformat, or truncate what it returned.
+
+Wait until you have written `spec.md` before proceeding with PHASE 2 (delegating to task-list-creator).
 
 ### PHASE 2: Delegate to Tasks List Creator
 
@@ -67,7 +72,9 @@ Provide the tasks-list-creator:
 
 The tasks-list-creator will read `planning/execution-profile.yml` itself to determine strategy/depth for task grouping.
 
-The tasks-list-creator will create `tasks.md` inside the spec folder.
+**If `--refresh` was passed and `tasks.md` already exists**: copy it to `[spec-path]/planning/tasks.md.stale` (overwrite any prior `.stale` copy) before dispatching tasks-list-creator.
+
+**tasks-list-creator does not hold the Write tool** — it returns the full `tasks.md` content as its final message. YOU write it verbatim to `[spec-path]/tasks.md`.
 
 ### PHASE 3: Verify Specifications (Depth-Conditional)
 
@@ -91,7 +98,7 @@ Provide the spec-verifier with:
   - `standard`: Run standard verification workflow.
   - `thorough`: Run standard verification + perform deep reusability audit (Step 5 in spec-verifier workflow).
 
-The spec-verifier will run its verifications and produce a report in `verification/spec-verification.md`
+**spec-verifier does not hold the Write tool** — it returns the full verification report as its final message. YOU write it verbatim to `[spec-path]/verification/spec-verification.md`.
 
 ### PHASE 4: Display Results
 

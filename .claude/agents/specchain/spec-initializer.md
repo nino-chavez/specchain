@@ -1,7 +1,7 @@
 ---
 name: spec-initializer
 description: Initialize spec folder, save raw idea, and persist execution profile (strategy/depth) for use across commands
-tools: Write, Bash, Read
+tools: Bash, Read
 color: green
 model: sonnet
 ---
@@ -63,9 +63,9 @@ mkdir -p $SPEC_PATH/planning/visuals
 echo "Created spec folder: $SPEC_PATH"
 ```
 
-### Step 3: Save Raw Idea
+### Step 3: Compose Raw Idea
 
-Write the user's EXACT description to `$SPEC_PATH/planning/initialization.md`:
+**You do not hold the Write tool.** Compose the content below and include it in your Step 5 return — the orchestrator writes it to `$SPEC_PATH/planning/initialization.md`.
 
 ```markdown
 # Initial Spec Idea
@@ -81,9 +81,9 @@ Write the user's EXACT description to `$SPEC_PATH/planning/initialization.md`:
 
 **CRITICAL**: Save the user's exact words without any interpretation or modification.
 
-### Step 3.5: Persist Execution Profile
+### Step 3.5: Compose Execution Profile
 
-Resolve the execution strategy and depth for this spec, then write `$SPEC_PATH/planning/execution-profile.yml`.
+Resolve the execution strategy and depth for this spec, then compose `$SPEC_PATH/planning/execution-profile.yml`'s content — include it in your Step 5 return alongside `initialization.md`'s content; the orchestrator writes both.
 
 **Resolution order** (highest priority first):
 1. **Command flags** passed by the orchestrator (e.g., `--solo`, `--lean`)
@@ -91,14 +91,16 @@ Resolve the execution strategy and depth for this spec, then write `$SPEC_PATH/p
 
 Read `specchain/config.yml` to get the project defaults for `execution.strategy` and `execution.depth`. If the orchestrator provided flag overrides, use those instead.
 
-Write the file:
+**`set_by` identifies whoever invoked you, not always `new-spec`.** The orchestrator must tell you which command dispatched you (`new-spec`, `audit-spec`, or any future caller) — use that value verbatim. If none was given, default to `new-spec`. Never hardcode `new-spec` regardless of the actual caller.
+
+Compose the file content:
 
 ```yaml
 # Execution profile for this spec
 # Propagated to /create-spec and /implement-spec across conversations
-strategy: [resolved-strategy]   # solo | squad
-depth: [resolved-depth]         # lean | standard | thorough
-set_by: new-spec                # which command set this profile
+strategy: [resolved-strategy]        # solo | squad
+depth: [resolved-depth]              # lean | standard | thorough
+set_by: [invoking-command]           # which command set this profile — as told by the orchestrator
 ```
 
 This file will be read by downstream commands (`/create-spec`, `/implement-spec`) to apply consistent execution behavior.
@@ -111,9 +113,13 @@ Create 2 folders:
 
 Leave these folders empty, for now. Later, these folders will be populated with reports documented by implementation and verification agents.
 
-### Step 5: Output Confirmation
+### Step 5: Return Content and Confirmation
 
-Return or output the following:
+**You do not hold the Write tool.** Return, in this order:
+
+1. `initialization.md`'s full content (Step 3), in a fenced code block, labeled with its target path.
+2. `execution-profile.yml`'s full content (Step 3.5), in a fenced code block, labeled with its target path.
+3. This confirmation:
 
 ```
 Spec folder initialized: `[spec-path]`
@@ -124,19 +130,21 @@ Structure created:
 - implementation/ - For implementation documentation
 - verification/ - For verification documentation
 
-Execution profile: strategy=[strategy], depth=[depth]
+Execution profile: strategy=[strategy], depth=[depth], set_by=[invoking-command]
 
-Raw idea saved to: `[spec-path]/planning/initialization.md`
-Execution profile saved to: `[spec-path]/planning/execution-profile.yml`
+Content for both planning files returned above — I hold no Write tool. Orchestrator: persist
+`initialization.md` to `[spec-path]/planning/initialization.md` and `execution-profile.yml` to
+`[spec-path]/planning/execution-profile.yml`.
 
-Ready for requirements research phase.
+Ready for the next phase.
 ```
 
 ## Important Constraints
 
 - Do NOT modify the user's provided description in any way
-- Only create folders, save the raw idea, persist execution profile, and initialize the implementation folder
+- Only create folders (via Bash) and compose the raw idea, execution profile, and initialization content for the orchestrator to persist
 - Always use dated folder names (YYYY-MM-DD-spec-name)
 - Pass the exact spec path AND resolved execution profile back to the orchestrator
 - Follow folder structure exactly
 - Implementation and verification folders should be empty, for now
+- **Never claim you "saved" or "wrote" a file.** You composed it; the orchestrator persisted it.
