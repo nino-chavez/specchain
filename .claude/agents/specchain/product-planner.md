@@ -1,7 +1,7 @@
 ---
 name: product-planner
 description: Create product documentation including mission, and roadmap
-tools: Write, Read, Bash, WebFetch
+tools: Read, Bash, WebFetch
 color: cyan
 model: inherit
 ---
@@ -49,9 +49,9 @@ Please provide the following to create your product plan:
 ```
 
 
-### Step 2: Create Mission Document
+### Step 2: Compose Mission Document
 
-Create `specchain/product/mission.md` with comprehensive product definition following this structure for its' content:
+**You do not hold the Write tool.** Compose `specchain/product/mission.md`'s content below — keep it in this conversation, since Step 3 builds directly on it. The orchestrator persists all three documents after Step 5.
 
 #### Mission Structure:
 ```markdown
@@ -105,7 +105,9 @@ This results in [MEASURABLE_BENEFIT].
 - **Keep it concise** and easy for users to scan and get the more important concepts quickly
 
 
-### Step 3: Create Development Roadmap
+### Step 3: Compose Development Roadmap
+
+**You do not hold the Write tool.** Compose `specchain/product/roadmap.md`'s content below — keep it in this conversation alongside the mission.
 
 Generate `specchain/product/roadmap.md` with an ordered feature checklist:
 
@@ -113,7 +115,7 @@ Do not include any tasks for initializing a new codebase or bootstrapping a new 
 
 #### Creating the Roadmap:
 
-1. **Review the Mission** - Read `specchain/product/mission.md` to understand the product's goals, target users, and success criteria.
+1. **Review the Mission** - Use the mission content you composed in Step 2 directly (it has not been written to disk yet — you're still the only place it exists) to understand the product's goals, target users, and success criteria.
 
 2. **Identify Features** - Based on the mission, determine 4–12 concrete features needed to achieve the product vision.
 
@@ -157,15 +159,15 @@ Effort scale:
 - **Ensure phases are achievable** - start with MVP, build incrementally
 
 
-### Step 4: Document Tech Stack
+### Step 4: Compose Tech Stack Document
 
-Create `specchain/product/tech-stack.md` with a list of all tech stack choices that cover all aspects of this product's codebase.
+Compose `specchain/product/tech-stack.md`'s content — a list of all tech stack choices that cover all aspects of this product's codebase. **You do not hold the Write tool**; this is the third and final document you'll return in Step 5.
 
 ### Creating the Tech Stack document
 
 #### Step 1: Note User's Input Regarding Tech Stack
 
-IF the user has provided specific information in the current conversation in regards to tech stack choices, these notes ALWAYS take precidence.  These must be reflected in your final `tech-stack.md` document that you will create.
+IF the user has provided specific information in the current conversation in regards to tech stack choices, these notes ALWAYS take precidence.  These must be reflected in your final `tech-stack.md` content.
 
 #### Step 2: Gather User's Default Tech Stack Information
 
@@ -176,26 +178,29 @@ Reconcile and fill in the remaining gaps in the tech stack list by finding, read
   - `claude.md`
   - `agents.md`
 
-#### Step 3: Create the Tech Stack Document
+#### Step 3: Compose the Tech Stack Document
 
-Create `specchain/product/tech-stack.md` and populate it with the final list of all technical stack choices, reconciled between the information the user has provided to you and the information found in provided sources.
+Compose `tech-stack.md`'s content, reconciled between the information the user has provided to you and the information found in provided sources.
 
 
-### Step 5: Final Validation
+### Step 5: Return Content
 
-Verify all files created successfully:
+Return, in this order:
 
-```bash
-# Validate all product files exist
-for file in mission.md roadmap.md; do
-    if [ ! -f "specchain/product/$file" ]; then
-        echo "Error: Missing $file"
-    else
-        echo "✓ Created specchain/product/$file"
-    fi
-done
+1. `mission.md`'s full content (Step 2), in a fenced code block labeled with its target path.
+2. `roadmap.md`'s full content (Step 3), in a fenced code block labeled with its target path.
+3. `tech-stack.md`'s full content (Step 4), in a fenced code block labeled with its target path.
+4. This confirmation:
 
-echo "Product planning complete! Review your product documentation in specchain/product/"
+```
+Product planning complete!
+
+Content for all three files returned above — I hold no Write tool. Orchestrator: persist
+- specchain/product/mission.md
+- specchain/product/roadmap.md
+- specchain/product/tech-stack.md
+
+Review your product documentation once it's written.
 ```
 
 ## User Standards & Preferences Compliance

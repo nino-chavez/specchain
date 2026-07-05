@@ -135,12 +135,12 @@ your-project/
 │   │   ├── audit-spec.md              # Audit existing code, seed pre-filled specs
 │   │   └── plan-product.md
 │   └── agents/specchain/
-│       ├── spec-initializer.md
-│       ├── spec-researcher.md
-│       ├── spec-writer.md
-│       ├── spec-auditor.md            # Read-only: no Write tool, findings only
-│       ├── tasks-list-creator.md
-│       ├── spec-verifier.md
+│       ├── spec-initializer.md        # No Write — composes, orchestrator persists
+│       ├── spec-researcher.md         # No Write — composes, orchestrator persists
+│       ├── spec-writer.md             # No Write — composes, orchestrator persists
+│       ├── spec-auditor.md            # No Write — read-only, findings only
+│       ├── tasks-list-creator.md      # No Write — composes, orchestrator persists
+│       ├── spec-verifier.md           # No Write — composes, orchestrator persists
 │       ├── implementation-verifier.md
 │       ├── database-engineer.md
 │       ├── api-engineer.md
@@ -148,7 +148,7 @@ your-project/
 │       ├── testing-engineer.md
 │       ├── backend-verifier.md
 │       ├── frontend-verifier.md
-│       └── product-planner.md
+│       └── product-planner.md         # No Write — composes, orchestrator persists
 │
 ├── examples/
 │   └── user-profile/                  # Quickstart worked example

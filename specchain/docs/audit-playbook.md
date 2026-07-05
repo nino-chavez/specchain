@@ -4,7 +4,7 @@ What `spec-auditor` looks for, per category, when `/audit-spec` runs. Each dispa
 
 A finding is only a finding with evidence. "Probably has N+1 queries somewhere" is not a finding; `orders/api.ts:142 issues one query per order item inside a loop` is.
 
-**Grounding pass (do this before reporting anything):** check `specchain/product/mission.md`, `specchain/product/roadmap.md`, and existing `specchain/specs/*/spec.md` files for decisions this codebase has already made. A tradeoff recorded in a shipped spec, or a roadmap item already in flight, is settled — not a finding. Note the contradiction instead if the code has drifted from what a spec says.
+**Grounding pass:** the orchestrator normally hands you a decided-tradeoffs list already distilled from `specchain/product/mission.md`, `specchain/product/roadmap.md`, and existing `specchain/specs/*/spec.md` — use that list, don't re-derive your own from these files. A tradeoff on that list is settled — not a finding. Only read these files directly yourself when no such list was supplied (e.g. auditing directly under `--solo`) or the supplied list looks incomplete for what you're seeing. Independent re-derivation across parallel auditors is how two auditors reach different verdicts on the same roadmap item — use the shared list so every category agrees.
 
 ---
 

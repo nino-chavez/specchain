@@ -24,9 +24,12 @@ IF the user has provided any details in regards to the product idea, its purpose
 
 The product-planner will:
 - Confirm (or gather) product idea, features, target users, confirm the tech stack and gather other details
-- Create `specchain/product/mission.md` with product vision and strategy
-- Create `specchain/product/roadmap.md` with phased development plan
-- Create `specchain/product/tech-stack.md` documenting all of this product's tech stack choices
+- Compose mission, roadmap, and tech-stack content in sequence, then return all three in its final message
+
+**product-planner does not hold the Write tool** — it returns the full content of all three documents. YOU write each verbatim to its labeled path:
+- `specchain/product/mission.md`
+- `specchain/product/roadmap.md`
+- `specchain/product/tech-stack.md`
 
 ### PHASE 2: Display Results
 

@@ -41,10 +41,13 @@ Use the **spec-initializer** subagent to initialize a new spec.
 
 IF the user has provided a description, provide that to the spec-initializer.
 
-**Pass resolved execution flags** to the spec-initializer so it can write `planning/execution-profile.yml`:
+**Pass resolved execution flags** to the spec-initializer so it can compose `planning/execution-profile.yml`'s content:
 - If `--solo` or `--squad` was specified, pass the strategy override
 - If `--lean`, `--standard`, or `--thorough` was specified, pass the depth override
 - If no flags were provided, tell the spec-initializer to use project config defaults
+- Tell it `set_by: new-spec`
+
+**spec-initializer does not hold the Write tool** — it creates folders itself (via Bash) but returns the content of `initialization.md` and `execution-profile.yml` as its final message. YOU write both files verbatim to the paths it labeled them with.
 
 The spec-initializer will provide the path to the dated spec folder (YYYY-MM-DD-spec-name) they've created, along with the resolved execution profile (strategy + depth).
 

@@ -91,7 +91,7 @@ Read the `## Status` block at the top of `specchain/specs/[this-spec]/spec.md`.
     Spec was planned against commit [SHA], but that commit is no longer reachable in this repository's history (likely rebased, squashed, or amended since).
     Drift cannot be verified against the recorded baseline.
 
-    Re-run /create-spec to re-plan against current HEAD? (y/proceed-anyway/n)
+    Re-run /create-spec --refresh to re-plan against current HEAD? (y/proceed-anyway/n)
     ```
     Same three responses as the "changes found" case below.
   - No output and exit 0 (genuinely no changes) → proceed silently.
@@ -101,9 +101,9 @@ Read the `## Status` block at the top of `specchain/specs/[this-spec]/spec.md`.
     - [file]: [+N -M lines]
 
     The spec/tasks may reference code that no longer matches reality.
-    Re-run /create-spec to refresh this spec against current code? (y/proceed-anyway/n)
+    Re-run /create-spec --refresh to refresh this spec against current code? (y/proceed-anyway/n)
     ```
-    - `y`: stop this command, tell the user to re-run `/create-spec` (it will overwrite `spec.md`/`tasks.md` — existing `planning/requirements.md` is untouched).
+    - `y`: stop this command, tell the user to re-run `/create-spec --refresh` (it backs up the existing `spec.md`/`tasks.md` to `.stale` copies before regenerating — existing `planning/requirements.md` is untouched).
     - `proceed-anyway`: continue to Phase 0.5, but note the acknowledged drift in `specchain/state/decisions.yml` (decision: "proceeded despite drift on [files]", rationale: user override).
     - `n`: stop, take no further action.
 

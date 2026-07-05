@@ -25,7 +25,15 @@ If no flags are given, read `specchain/config.yml` → `execution.strategy` / `e
 
 **Optional focus argument** — a single category name (`security`, `perf`, `tests`, `correctness`, `tech-debt`, `deps`, `dx`, `docs`, `direction`): audit only that category, at whatever depth was resolved.
 
-**`branch` keyword** — scope the audit to what the current branch changed: `git diff --name-only $(git merge-base origin/<default-branch> HEAD)..HEAD` plus each changed file's direct importers. Light recon, all categories unless a focus argument narrows it, no subagent dispatch needed for most branches. Tag every finding `introduced` (by this branch) or `pre-existing` (in a touched file) — don't blame the branch for legacy debt, but surface what it's building on top of. If on the default branch or zero commits ahead, say so and offer a full audit instead.
+**`branch` keyword** — scope the audit to what the current branch changed. First resolve the actual default branch — do not use `<default-branch>` literally:
+
+```bash
+DEFAULT_BRANCH=$(git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null | sed 's@^refs/remotes/origin/@@')
+[ -z "$DEFAULT_BRANCH" ] && DEFAULT_BRANCH=$(git branch -rl '*/HEAD' | sed 's@.*/@@')
+[ -z "$DEFAULT_BRANCH" ] && DEFAULT_BRANCH="main"
+```
+
+Then scope with `git diff --name-only $(git merge-base origin/$DEFAULT_BRANCH HEAD)..HEAD` plus each changed file's direct importers. Light recon, all categories unless a focus argument narrows it, no subagent dispatch needed for most branches. Tag every finding `introduced` (by this branch) or `pre-existing` (in a touched file) — don't blame the branch for legacy debt, but surface what it's building on top of. If on the default branch or zero commits ahead, say so and offer a full audit instead.
 
 ## Phase 1 — Recon
 
@@ -52,7 +60,7 @@ Read [`specchain/docs/audit-playbook.md`](../../../specchain/docs/audit-playbook
 |---|---|---|---|
 | `lean` | correctness, security, tests | 1 (all three clustered) | hotspot |
 | `standard` | all 9 | up to 4 (clustered) | key-packages |
-| `thorough` | all 9 | up to 8 (one per category) | whole-repo |
+| `thorough` | all 9 | up to 9 (one per category) | whole-repo |
 
 Every `spec-auditor` prompt must include, explicitly (subagents do not inherit this file's context):
 - The absolute path to `specchain/docs/audit-playbook.md` and the exact category section(s) it owns, plus "Finding format."
@@ -68,6 +76,8 @@ If a focus argument was given, audit only that category (1 auditor, or you direc
 
 **Vet before presenting — auditors over-report.** For every finding headed for the table, open the cited `file:line` yourself and confirm it. Expect: by-design behavior misreported as a bug (check against Phase 1's decided-tradeoffs list first), mis-attributed evidence (right finding, wrong location), duplicates across auditors covering adjacent categories. Downgrade, correct, or reject accordingly — record rejections with one line of reasoning.
 
+**Don't stop at re-checking evidence — a auditor's "I read the playbook" line is a claim, not a fact.** Before trusting a category's findings, check for signals that the auditor didn't actually apply the playbook it claims to have read: findings missing required fields (Evidence/Impact/Effort/Risk/Confidence/Fix sketch), a by-design pattern from Phase 1's decided-tradeoffs list reported anyway, or a category dispatched at `whole-repo` breadth returning only 1-2 trivial findings with no "nothing above the noise floor" or "skipped X" note explaining the gap. Any of these means the confirmation line was asserted, not earned — re-audit that category yourself rather than presenting its output as vetted.
+
 ## Phase 4 — Present and confirm
 
 Present the vetted table, ordered by leverage (impact ÷ effort, discounted by confidence and fix-risk):
@@ -82,7 +92,7 @@ Ask which findings should become specs. Default suggestion: top 3-5 by leverage 
 
 For each selected finding:
 
-1. Invoke **spec-initializer** exactly as `/new-spec` would, passing as the feature description: the finding's title plus its "Why this matters" (derived from Impact). Let spec-initializer create the dated folder, `initialization.md`, `planning/execution-profile.yml` (resolve strategy/depth the same way `/new-spec` does — flags, then project config), and empty `implementation/`/`verification/` folders.
+1. Invoke **spec-initializer**, passing as the feature description: the finding's title plus its "Why this matters" (derived from Impact), resolved strategy/depth (flags, then project config, same as `/new-spec`), and **`set_by: audit-spec`** (not `new-spec` — this spec was never researched interactively). It creates the dated folder and `implementation/`/`verification/` folders itself (via Bash), then returns `initialization.md` and `execution-profile.yml`'s content — **it does not hold the Write tool**. YOU write both files verbatim.
 2. Write `[spec-path]/planning/requirements.md` yourself — **skip spec-researcher's interactive Q&A entirely**; the audit already answered it from evidence, not from asking. Use this structure:
 
 ```markdown

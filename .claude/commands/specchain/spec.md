@@ -81,13 +81,14 @@ If user says "stop": Exit with message "Run `/spec --skip-to implement` to conti
 
 Execute the `/implement-spec` workflow (Phase 0-5 from implement-spec.md):
 1. Load state and check for progress
-2. Resolve execution profile (with auto-suggest)
-3. Plan assignments (squad) or process directly (solo)
-4. Delegate task group implementations
-5. Run verifiers (squad + standard/thorough)
-6. Remediation loop (if issues found)
-7. Final verification report
-8. Update state
+2. **Drift check** — diff spec.md's dependency files against the commit it was planned against (Phase 0.4); stop and offer to refresh if they've changed
+3. Resolve execution profile (with auto-suggest)
+4. Plan assignments (squad) or process directly (solo)
+5. Delegate task group implementations
+6. Run verifiers (squad + standard/thorough)
+7. Remediation loop (if issues found)
+8. Final verification report
+9. Update state
 
 Pass through all relevant flags (`--fresh-agent`, `--no-context-split`, `--resume-from`).
 
