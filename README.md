@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Specchain turns a feature brief into a traced, recoverable implementation through specification, planning, implementation, and verification.">
+</p>
+
 # Specchain
 
 A spec-driven development workflow for AI-assisted coding. Define features as specifications, then let structured agents implement and verify them — with crash recovery, remediation loops, and full traceability.
