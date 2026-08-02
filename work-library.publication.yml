@@ -32,6 +32,13 @@ outputs:
     clearance: internal
     assurance:
       human_validation: pending
+  - id: docs-reference
+    type: reference-library
+    status: ready
+    artifact: docs/
+    clearance: internal
+    assurance:
+      human_validation: pending
   - id: method-reference
     type: reference-library
     status: ready
@@ -79,7 +86,7 @@ projections:
     label: Worked example
     route: /reference/worked-example
   - id: skills
-    output: source-overview
+    output: docs-reference
     artifact: docs/recommended-skills.md
     render_as: reference-document
     label: Recommended skills
