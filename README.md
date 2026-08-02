@@ -25,13 +25,13 @@ A spec-driven development workflow for AI-assisted coding. Define features as sp
 ## Quick Setup
 
 ```bash
-# Option 1: npx (recommended)
-npx create-specchain /path/to/your/project
-
-# Option 2: git clone
+# Current supported path: git clone
 git clone https://github.com/nino-chavez/specchain.git
 cd specchain
 ./setup.sh /path/to/your/project
+
+# Planned public package path — not published as of August 2, 2026
+# npx create-specchain /path/to/your/project
 ```
 
 ## Quick Example

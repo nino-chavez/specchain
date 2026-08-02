@@ -1,0 +1,93 @@
+schema: work-library-publication/0
+case_id: specchain
+adapter: git-manifest
+canonical_output: library-role
+
+catalog:
+  title: Specchain
+  subtitle: Traceable implementation · Method reference
+  question: Where should structured agent implementation begin—and what authority must remain outside it?
+  summary: Start after the decision, UX boundary, and implementation scope are approved. Use Specchain for recoverable tasks, remediation, and traceability; do not treat its reports or tests as product authorization.
+
+collection_candidates: [commerce, methods, implementation]
+
+publication:
+  status: draft
+  clearance: internal
+  assurance:
+    human_validation: pending
+
+outputs:
+  - id: library-role
+    type: decision-record
+    status: ready
+    artifact: docs/work-library-record.md
+    clearance: internal
+    assurance:
+      human_validation: pending
+  - id: source-overview
+    type: reference-document
+    status: ready
+    artifact: README.md
+    clearance: internal
+    assurance:
+      human_validation: pending
+  - id: method-reference
+    type: reference-library
+    status: ready
+    artifact: specchain/docs/
+    clearance: internal
+    assurance:
+      human_validation: pending
+  - id: worked-example
+    type: reference-library
+    status: ready
+    artifact: examples/user-profile/
+    clearance: internal
+    assurance:
+      human_validation: pending
+
+projections:
+  - id: decision
+    output: library-role
+    artifact: docs/work-library-record.md
+    render_as: executive-decision
+    label: Work Library role
+    route: /
+  - id: source-overview
+    output: source-overview
+    artifact: README.md
+    render_as: reference-document
+    label: Source overview
+    route: /reference/source
+  - id: execution-profiles
+    output: method-reference
+    artifact: specchain/docs/execution-profiles.md
+    render_as: reference-document
+    label: Execution profiles
+    route: /reference/execution-profiles
+  - id: audit-playbook
+    output: method-reference
+    artifact: specchain/docs/audit-playbook.md
+    render_as: reference-document
+    label: Audit playbook
+    route: /reference/audit-playbook
+  - id: worked-example
+    output: worked-example
+    artifact: examples/user-profile/README.md
+    render_as: reference-document
+    label: Worked example
+    route: /reference/worked-example
+  - id: skills
+    output: source-overview
+    artifact: docs/recommended-skills.md
+    render_as: reference-document
+    label: Recommended skills
+    route: /reference/skills
+
+exclude:
+  - assets/**
+  - specchain/roles/**
+  - specchain/standards/**
+  - test/**
+  - "**/.git/**"
