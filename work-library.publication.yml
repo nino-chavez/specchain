@@ -58,37 +58,43 @@ projections:
   - id: decision
     output: library-role
     artifact: docs/work-library-record.md
-    render_as: executive-decision
+    render_as: markdown-document
+    kind: brief
     label: Work Library role
     route: /
   - id: source-overview
     output: source-overview
     artifact: README.md
-    render_as: reference-document
+    render_as: markdown-document
+    kind: reference
     label: Source overview
     route: /reference/source
   - id: execution-profiles
     output: method-reference
     artifact: specchain/docs/execution-profiles.md
-    render_as: reference-document
+    render_as: markdown-document
+    kind: reference
     label: Execution profiles
     route: /reference/execution-profiles
   - id: audit-playbook
     output: method-reference
     artifact: specchain/docs/audit-playbook.md
-    render_as: reference-document
+    render_as: markdown-document
+    kind: method
     label: Audit playbook
     route: /reference/audit-playbook
   - id: worked-example
     output: worked-example
     artifact: examples/user-profile/README.md
-    render_as: reference-document
+    render_as: markdown-document
+    kind: reference
     label: Worked example
     route: /reference/worked-example
   - id: skills
     output: docs-reference
     artifact: docs/recommended-skills.md
-    render_as: reference-document
+    render_as: markdown-document
+    kind: reference
     label: Recommended skills
     route: /reference/skills
 
