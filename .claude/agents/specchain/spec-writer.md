@@ -99,6 +99,10 @@ Follow this structure exactly when creating the content of `spec.md`:
 - [Security considerations]
 
 ## Visual Design
+[If the feature has a user-facing surface]
+- Direction: cite the repo's `DIRECTION.md` (thesis, character, anti-goals) and the selected-direction ADR in `decisions/`. If neither exists, say so and set `design_intent` (`preserve | refit | rethink`) before the spec is ratified. Do not invent layout grammar, palette, or control treatment in a feature spec.
+- Objects on the surface: cite the object/action/state rows (in `DIRECTION.md` or `docs/design/object-action-state.md`) that govern each control; a control with no row is a defect in the spec.
+- Acceptance: the surface is not done on passing tests. It needs a cold screen review and a direction-conformance review recorded under `docs/evidence/screen-reviews/` (rule: `tools/blueprint/template/docs/methodology/judged-screen-pattern.md`).
 [If mockups provided]
 - Mockup reference: `planning/visuals/[filename]`
 - Key UI elements to implement
